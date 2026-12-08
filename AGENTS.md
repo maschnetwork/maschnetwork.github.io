@@ -19,12 +19,14 @@ Personal blog of Maximilian Schellhorn. **Astro 6** static site (originally the
 ```
 src/
   settings.ts        Single source of truth: title, description, domain, locale,
-                     author {name, role, summary, sameAs}, default OG image
+                     author {name, role, summary, sameAs}, og {image, imageAlt, tagline}
   content.config.ts  Blog schema: title, description, pubDate (required); tags, cover (optional)
   content/blog/      One .md per post
   pages/
     index.astro      Home (includes SiteSchema JSON-LD)
-    work.astro       Talks/articles/videos (was /featured, renamed)
+    work.astro       Talks/articles/videos (was /featured, renamed). Hand-edited list, not a
+                     collection: one `.section-label` per year (newest first), each entry an
+                     `<li>` in `.work-list` with the link and a `.meta` span ("Talk · Event").
     blog/            Blog index + [...id].astro post route
     tags/            Tag index + per-tag pages
     about.astro      Uses src/assets/profile.png
@@ -46,6 +48,18 @@ scripts/pre-commit   gitleaks secret-scan hook (see Setup)
 ```
 
 - **New post**: add a Markdown file under `src/content/blog/` with valid front-matter. Tag pages, RSS, sitemap, `llms.txt` and the post's OG card are all generated automatically.
+
+  ```yaml
+  ---
+  title: Tenets for Writing This Blog
+  description: One sentence for link previews, RSS and the OG card.
+  pubDate: 2026-04-19
+  tags: [meta, writing]
+  ---
+  ```
+
+  The post page does **not** render `description`; it only feeds meta tags, the OG card, RSS and
+  `llms.txt`. The post opens with its own first paragraph, so the two should not repeat each other.
 - **Identity/description changes**: edit `src/settings.ts`. It feeds meta tags, JSON-LD, `llms.txt` and the OG card brand.
 
 ## Setup and run
@@ -75,8 +89,14 @@ Do not push without the user's go-ahead.
   Lists use `.post-list` (whole row is one `<a>`: title left, date right) or `.tag-cloud`.
 - **Pico bullets**: Pico sets `ul li { list-style: square }`. Any custom list needs an explicit
   `.your-list li { list-style: none }`; `none` on the `ul` alone is not enough.
-- **Description line** follows the "[Name] on [what he builds]" pattern:
-  "Maximilian Schellhorn on building with Agentic AI". Avoid buzzword stacks.
+- **Description line** (`description`, the meta description) follows the "[Name] on [what he builds]"
+  pattern: "Maximilian Schellhorn on building with Agentic AI". Avoid buzzword stacks.
+- **Tagline** (`og.tagline`) is a separate line used only as the subline of the default OG card:
+  "Clarity through writing, verified through building" (from tenets 1 and 2). Changing one does
+  not change the other.
+- **Naming**: visible page text says "Max Schellhorn" (About, Work). Meta tags, JSON-LD, `llms.txt`
+  and the imprint use "Maximilian Schellhorn". The default OG card shows the `maxschellhorn`
+  wordmark and no full name (user's choice).
 - **OG card** (`src/utils/og.ts`): editorial layout "A", approved by the user. Positions are fixed and
   top-anchored (kicker y=150, title lines y=300/390, description 80px below the last line,
   footer y=585 with domain left and post date right). Don't reintroduce vertical centering.

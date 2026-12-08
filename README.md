@@ -1,17 +1,13 @@
 # maschnetwork.github.io
 
-Personal blog powered by [Astro](https://astro.build/) using the [smallworld](https://github.com/anaxite/astro-smallworld) theme.
-
-## Development
+Personal blog of Maximilian Schellhorn, built with [Astro](https://astro.build/) and
+[Pico CSS](https://picocss.com/) and deployed to GitHub Pages on every push to `main`.
 
 ```bash
 npm install
-npm run dev
+npm run dev       # http://localhost:4321
+npm run build     # type-check + build to dist/
+npm run preview   # serve dist/
 ```
 
-## Build
-
-```bash
-npm run build
-npm run preview
-```
+Project structure, conventions and open items are in [AGENTS.md](AGENTS.md).
