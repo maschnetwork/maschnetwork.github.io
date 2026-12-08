@@ -1,0 +1,175 @@
+@use "@picocss/pico/scss" with (
+  $theme-color: "zinc",
+  $modules: (
+    "content/button": false,
+    "forms/basics": false,
+    "forms/checkbox-radio-switch": false,
+    "forms/input-color": false,
+    "forms/input-date": false,
+    "forms/input-file": false,
+    "forms/input-range": false,
+    "forms/input-search": false,
+    "components/accordion": false,
+    "components/card": false,
+    "components/dropdown": false,
+    "components/group": false,
+    "components/loading": false,
+    "components/modal": false,
+    "components/progress": false,
+    "components/tooltip": false,
+  )
+);
+
+// Hold the root font size steady. Pico scales it up at larger breakpoints,
+// which makes everything feel oversized; pin it for a calmer, modest scale.
+html {
+  font-size: 100%;
+}
+
+// Narrow, centered content column (à la allthingsdistributed): a single
+// readable measure instead of Pico's wide responsive container.
+.container {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+article {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+// Modest, consistent page title. Pico's default h1 is large; hold it to a
+// calm size so every page's heading matches the content-first aesthetic.
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+// Quiet section label — a small, muted, uppercase divider used for the
+// "Recent posts" heading and the year groupings on the blog/work pages,
+// so section headings read the same everywhere instead of as bold h2s.
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pico-muted-color);
+  margin-bottom: 0.75rem;
+}
+
+// A quiet trailing link ("See all posts →"): small and muted so it sits
+// under a list without competing with it.
+.more-link {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+
+  a {
+    color: var(--pico-muted-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--pico-color);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Shown on the home and blog pages while there are no posts.
+.empty-state {
+  color: var(--pico-muted-color);
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    list-style: none;
+    padding: 0;
+  }
+
+  // The whole row is one link: title, the gap between, and the date are all
+  // part of a single full-width click target.
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover .title {
+      text-decoration: underline;
+    }
+  }
+
+  .title {
+    color: var(--pico-primary);
+  }
+
+  time {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--pico-muted-color);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Work list (talks, articles, videos): same quiet row as .post-list, but the
+// trailing meta is a free-text type/venue descriptor rather than a date.
+.work-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .meta {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: var(--pico-muted-color);
+  }
+}
+
+// Tag cloud: a quiet inline list of tag links, no bullets.
+.tag-cloud {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+
+  li {
+    list-style: none;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

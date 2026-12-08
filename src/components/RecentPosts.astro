@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recentPosts = posts.slice(0, 5);
+---
+
+<section class="recent-posts">
+  <h2 class="section-label">Recent posts</h2>
+  {recentPosts.length === 0 && <p class="empty-state">No posts yet.</p>}
+  {recentPosts.length > 0 && (
+  <ul class="post-list">
+    {recentPosts.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}`}>
+          <span class="title">{post.data.title}</span>
+          <FormattedDate date={post.data.pubDate} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  )}
+  {posts.length > 0 && <p class="more-link"><a href="/blog">See all posts &rarr;</a></p>}
+</section>

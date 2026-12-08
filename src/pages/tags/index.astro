@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@layouts/Base.astro";
+import TagLink from "@components/TagLink.astro";
+import { getUniqueTags } from "@utils/tags";
+
+const posts = await getCollection("blog");
+const tags = getUniqueTags(posts).sort((a, b) =>
+  a.localeCompare(b, undefined, { sensitivity: "base" }),
+);
+---
+
+<Base title="Tags">
+  <h2 class="section-label">Tags</h2>
+  <ul class="tag-cloud">
+    {tags.map((tag) => (
+      <li><TagLink tag={tag} /></li>
+    ))}
+  </ul>
+</Base>

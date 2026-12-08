@@ -1,0 +1,40 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <nav class="container">
+    <ul>
+      <li><small>&copy; {currentYear} maxschellhorn · All opinions are my own.</small></li>
+    </ul>
+    <ul>
+      <li><small><a href="/imprint">Imprint</a></small></li>
+      <li><small><a href="https://linkedin.com/in/maxschell" rel="noopener noreferrer">LinkedIn</a></small></li>
+      <li><small><a href="https://x.com/maschnetwork" rel="noopener noreferrer">X</a></small></li>
+      <li><small><a href="https://github.com/maschnetwork" rel="noopener noreferrer">GitHub</a></small></li>
+      <li><small><a href="/rss.xml">RSS</a></small></li>
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    margin-top: auto;
+  }
+
+  /* On phones, stack the copyright line above the links instead of
+     squeezing both into one row. */
+  @media (max-width: 576px) {
+    footer nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Pico only pulls the first ul flush left; align the links row too. */
+    footer nav ul:last-child {
+      flex-wrap: wrap;
+      margin-left: calc(var(--pico-nav-element-spacing-horizontal) * -1);
+      margin-right: 0;
+    }
+  }
+</style>

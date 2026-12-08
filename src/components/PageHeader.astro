@@ -1,0 +1,30 @@
+---
+import NavLink from "./NavLink.astro";
+---
+
+<header>
+  <nav class="container">
+    <ul>
+      <li>
+        <a href="/"><strong>maxschellhorn</strong></a>
+      </li>
+    </ul>
+    <ul>
+      <NavLink path="work">Work</NavLink>
+      <NavLink path="blog">Blog</NavLink>
+      <NavLink path="about">About</NavLink>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  nav a {
+    color: var(--pico-color) !important;
+  }
+
+  /* Push the About / Work / Blog links to the right of the menu,
+     leaving the brand on the left. */
+  nav > ul:last-child {
+    margin-left: auto;
+  }
+</style>

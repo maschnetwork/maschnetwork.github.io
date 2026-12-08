@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://maschnetwork.github.io/sitemap-index.xml

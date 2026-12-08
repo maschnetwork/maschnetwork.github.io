@@ -1,0 +1,65 @@
+---
+import Base from "@layouts/Base.astro";
+---
+
+<Base
+  title="Imprint"
+  description="Imprint and privacy information for maxschellhorn."
+>
+  <h1>Imprint</h1>
+
+  <dl class="imprint">
+    <dt>Media owner</dt>
+    <dd>Maximilian Schellhorn</dd>
+
+    <dt>Place of residence</dt>
+    <dd>Innsbruck, Austria</dd>
+
+    <dt>Purpose of the site</dt>
+    <dd>Personal blog about building with Agentic AI.</dd>
+  </dl>
+
+  <h2 class="section-label">Privacy</h2>
+  <p>
+    This site uses <a href="https://www.goatcounter.com/" rel="noopener noreferrer">GoatCounter</a>
+    for privacy-friendly, aggregate visitor statistics. It sets no cookies and
+    collects no personal data that could identify you. No data is shared with
+    third parties for advertising.
+  </p>
+
+  <p>
+    <small>
+      This is a personal, non-commercial website. All opinions are my own and
+      do not necessarily represent those of my employer.
+    </small>
+  </p>
+</Base>
+
+<style>
+  .imprint {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .imprint dt {
+    font-weight: 600;
+    color: var(--pico-muted-color);
+  }
+
+  .imprint dd {
+    margin: 0;
+  }
+
+  @media (max-width: 480px) {
+    .imprint {
+      grid-template-columns: 1fr;
+      gap: 0.1rem 0;
+    }
+
+    .imprint dd {
+      margin-bottom: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import TagLink from "@components/TagLink.astro";
+
+type Props = {
+  tags: string[];
+};
+
+const { tags } = Astro.props;
+---
+
+<nav>
+  <ul>
+    {tags.map((tag) => (
+      <li><TagLink tag={tag} /></li>
+    ))}
+  </ul>
+</nav>
