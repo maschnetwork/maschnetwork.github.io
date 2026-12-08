@@ -30,6 +30,9 @@ src/
     about.astro      Uses src/assets/profile.png
     imprint.astro    Austrian legal disclosure (see Conventions)
     og/[id].png.ts   Build-time per-post OG card (one PNG per post)
+    og-default.png.ts  Build-time default OG card for all non-post pages (same layout A):
+                     "BLOG" kicker, `title` wordmark, `og.tagline` subline. No full name
+                     on the card (user's choice).
     llms.txt.ts      Build-time llms.txt from settings + blog collection
     rss.xml.js, 404.astro
   components/        PageHead (meta/OG/Twitter), PageHeader/Footer, RecentPosts,
@@ -38,7 +41,7 @@ src/
   utils/og.ts        SVG -> PNG OG card renderer
   assets/            profile.png (imported, must be committed), fonts/ (Liberation Sans for OG cards)
   types/             opentype.d.ts (minimal types; opentype.js ships none)
-public/              favicon.svg, ogImage.png (default card for non-post pages), robots.txt
+public/              favicon.svg, robots.txt
 scripts/pre-commit   gitleaks secret-scan hook (see Setup)
 ```
 
