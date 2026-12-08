@@ -24,7 +24,7 @@ type Config = {
 export const siteConfig: Config = {
   title: "maxschellhorn",
   description:
-    "Maximilian Schellhorn on building with Agentic AI",
+    "Maximilian Schellhorn on AI agents and the systems around them",
   domain: "maxschellhorn.at",
   lang: "en",
   locale: "en_US",
@@ -33,7 +33,7 @@ export const siteConfig: Config = {
     name: "Maximilian Schellhorn",
     role: "Principal Engineer at Parloa",
     summary:
-      "Personal blog by Maximilian Schellhorn, Principal Engineer at Parloa. Writing about building with Agentic AI.",
+      "Personal blog by Maximilian Schellhorn, Principal Engineer at Parloa. Writing about AI agents and the systems around them.",
     sameAs: [
       "https://github.com/maschnetwork",
       "https://linkedin.com/in/maxschell",

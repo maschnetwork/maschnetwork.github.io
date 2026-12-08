@@ -90,7 +90,8 @@ Do not push without the user's go-ahead.
 - **Pico bullets**: Pico sets `ul li { list-style: square }`. Any custom list needs an explicit
   `.your-list li { list-style: none }`; `none` on the `ul` alone is not enough.
 - **Description line** (`description`, the meta description) follows the "[Name] on [what he builds]"
-  pattern: "Maximilian Schellhorn on building with Agentic AI". Avoid buzzword stacks.
+  pattern: "Maximilian Schellhorn on AI agents and the systems around them". Avoid buzzword stacks
+  and the phrase "building with Agentic AI" (the user rejected it).
 - **Tagline** (`og.tagline`) is a separate line used only as the subline of the default OG card:
   "Clarity through writing, verified through building" (from tenets 1 and 2). Changing one does
   not change the other.
