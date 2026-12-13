@@ -2,9 +2,8 @@
 
 Personal blog of Maximilian Schellhorn. **Astro 6** static site (originally the
 [smallworld](https://github.com/anaxite/astro-smallworld) theme) styled with
-[Pico CSS](https://picocss.com/). Deployed to **GitHub Pages**, currently at
-<https://maschnetwork.github.io>, moving to the custom domain `maxschellhorn.at`
-(see Open items).
+[Pico CSS](https://picocss.com/). Deployed to **GitHub Pages** at the custom domain
+<https://maxschellhorn.at> (`maschnetwork.github.io` redirects there).
 
 ## Stack
 
@@ -116,15 +115,19 @@ Do not push without the user's go-ahead.
 - `dist/` and `.astro/` are generated and gitignored. Never edit by hand.
 - `note.md` is a personal scratch file (gitignored).
 - `site` in `astro.config.mjs` drives canonical URLs, sitemap, RSS and `llms.txt` links.
-  It must match the live domain.
+  It must match the live domain (`https://maxschellhorn.at`), as must the sitemap URL in
+  `public/robots.txt`.
+- **Custom domain**: set in repo Settings -> Pages (apex `maxschellhorn.at`, Enforce HTTPS).
+  DNS at Dynadot: 4 GitHub `A` + 4 `AAAA` records on the apex, `www` CNAME to
+  `maschnetwork.github.io`, plus the `_github-pages-challenge-maschnetwork` TXT for
+  verification. No `public/CNAME` file: Actions deploys ignore it.
+- **Redirect loop between apex and `www`**: GitHub's CDN once cached stale 301s for the gzip
+  variant only, so curl looked fine while browsers looped. Test with
+  `curl -sI -H 'Accept-Encoding: gzip' https://maxschellhorn.at/`. A redeploy purges the cache.
 - The job title appears in **three** places: `author.role` and `author.summary` in `settings.ts`,
   and a hardcoded sentence in `src/pages/about.astro`.
 
 ## Open items
 
-- [ ] **Custom domain `maxschellhorn.at`** (already owned): add `public/CNAME`, set
-      `site: "https://maxschellhorn.at"`, update the sitemap URL in `public/robots.txt`.
-      User side: DNS A records to GitHub Pages IPs + `www` CNAME, set custom domain in repo
-      Settings -> Pages, enable Enforce HTTPS.
 - [ ] Optional: BlogPost polish (heading anchors, "Back to blog" link, restyle `TagList`),
       `og:image:width/height` for generated cards, `https://` for the GoatCounter script URL.
